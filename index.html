@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Adab: Muslim Sejati</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri untuk aksen Islami -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#064e3b',
+                        emeraldRich: '#047857',
+                        goldAccent: '#d97706',
+                        goldSoft: '#f59e0b',
+                        creamBg: '#faf7f2',
+                        creamCard: '#fffdf9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang pola geometris Islam yang halus */
+        body {
+            background-color: #faf7f2;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23064e3b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        /* Animasi halus untuk transisi layar */
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pop-in {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gaya kartu dengan bayangan lembut dan border emas halus */
+        .islamic-card {
+            background: rgba(255, 253, 249, 0.96);
+            border: 1px solid rgba(217, 119, 6, 0.22);
+            box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.08), 0 4px 10px -4px rgba(217, 119, 6, 0.05);
+        }
+
+        /* Tombol bergaya interaktif */
+        .btn-emerald {
+            background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+            box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-emerald:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 78, 59, 0.35);
+        }
+        .btn-emerald:active {
+            transform: translateY(0);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
+        }
+
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .choice-btn:hover:not(:disabled) {
+            border-color: #d97706;
+            background-color: #fffbeb;
+            transform: translateX(4px);
+        }
+
+        /* Custom Scrollbar untuk modal Buku Adab */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5efe6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1c4b2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #065f46;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Navbar / Header Atas -->
+    <header class="w-full max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amber-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <!-- Ikon Bintang Delapan Islami (SVG) -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 6.2L19.8 5.2L19.2 10.2L22.8 13.8L18.2 16L18.8 21L13.8 19.6L10.5 23L8.2 18.4L3.2 18.6L4.6 13.6L1.2 9.8L5.8 7.6L5.6 2.6L10.4 4.2L12 2Z" fill-opacity="0.25"/>
+                    <path d="M12 3.5l2.2 4.3 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7L12 3.5z"/>
+                </svg>
+            </div>
+            <div class="text-left">
+                <h1 class="font-bold text-emeraldDeep text-base sm:text-lg leading-tight">Jejak Adab</h1>
+                <p class="text-[11px] font-medium text-goldAccent tracking-wider uppercase">Muslim Sejati</p>
+            </div>
+        </button>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Indikator Skor Tertinggi di Header -->
+            <div id="header-highscore" class="hidden sm:flex items-center gap-1.5 bg-white/80 border border-amber-200/80 px-3 py-1.5 rounded-full text-xs font-semibold text-emeraldDeep shadow-sm">
+                <span class="text-goldSoft">🏆</span>
+                <span>Skor Terbaik: <strong id="top-score-val">0</strong></span>
+            </div>
+
+            <!-- Tombol Buku Adab -->
+            <button onclick="openAdabBook()" class="flex items-center gap-1.5 bg-white border border-emerald-200 hover:border-emerald-400 text-emeraldDeep px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                <span>📖</span>
+                <span class="hidden sm:inline">Buku Adab</span>
+            </button>
+
+            <!-- Tombol Toggle Suara -->
+            <button onclick="toggleSound()" id="sound-btn" title="Aktifkan/Matikan Suara" class="w-9 h-9 rounded-full bg-white border border-emerald-200 flex items-center justify-center text-emeraldDeep hover:bg-emerald-50 shadow-sm transition-colors">
+                <span id="sound-icon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama Aplikasi -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 pb-12 pt-2 flex flex-col justify-center">
+
+        <!-- 1. LAYAR BERANDA (HOME SCREEN) -->
+        <section id="screen-home" class="fade-in text-center space-y-8 py-4 sm:py-8">
+            <div class="islamic-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Ornamen Sudut -->
+                <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-emerald-600/10 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emeraldDeep text-xs font-semibold tracking-wide">
+                        <span>✨</span> Game Edukasi Akhlak & Adab Islami
+                    </span>
+
+                    <div class="space-y-2">
+                        <p class="font-serif text-xl sm:text-2xl text-goldAccent font-bold" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-emeraldDeep tracking-tight leading-tight">
+                            Jejak Adab: <br class="hidden sm:block"/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldRich to-goldAccent">Muslim Sejati</span>
+                        </h2>
+                    </div>
+
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                        Jelajahi 12 skenario kehidupan sehari-hari yang penuh hikmah. Ambil keputusan terbaik sesuai tuntunan adab Islam, kumpulkan Poin Akhlak, dan raih gelar <strong>Muslim Berakhlak Mulia</strong>.
+                    </p>
+
+                    <!-- Gelar / Pangkat Saat Ini -->
+                    <div class="inline-flex items-center gap-3 bg-amber-50/80 border border-amber-200/80 rounded-2xl px-4 py-2.5 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-goldAccent flex items-center justify-center text-xl">
+                            🎖️
+                        </div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-amber-800/70">Pangkat Saat Ini</p>
+                            <p id="home-rank-name" class="text-sm font-bold text-emeraldDeep">Penuntut Ilmu</p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                        <button onclick="startFullGame()" class="btn-emerald w-full sm:w-auto text-white font-bold px-8 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                            <span>Mulai Petualangan</span>
+                            <span>→</span>
+                        </button>
+                        <button onclick="showChapters()" class="w-full sm:w-auto bg-white border-2 border-emeraldDeep/20 hover:border-emeraldDeep text-emeraldDeep font-bold px-7 py-3.5 rounded-2xl text-sm sm:text-base transition-all">
+                            Pilih Babak
+                        </button>
+                        <button onclick="openAdabBook()" class="w-full sm:w-auto bg-amber-50 border-2 border-amber-300/70 hover:bg-amber-100 text-amber-900 font-bold px-6 py-3.5 rounded-2xl text-sm sm:text-base transition-all">
+                            📖 Buku Adab
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan 4 Babak -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                <div class="bg-white/80 border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                    <div class="text-2xl mb-1.5">🏡</div>
+                    <h3 class="font-bold text-emeraldDeep text-sm">Babak 1</h3>
+                    <p class="text-xs text-gray-500">Rumah & Orang Tua</p>
+                </div>
+                <div class="bg-white/80 border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                    <div class="text-2xl mb-1.5">🕌</div>
+                    <h3 class="font-bold text-emeraldDeep text-sm">Babak 2</h3>
+                    <p class="text-xs text-gray-500">Masjid & Ibadah</p>
+                </div>
+                <div class="bg-white/80 border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                    <div class="text-2xl mb-1.5">🎒</div>
+                    <h3 class="font-bold text-emeraldDeep text-sm">Babak 3</h3>
+                    <p class="text-xs text-gray-500">Sekolah & Pergaulan</p>
+                </div>
+                <div class="bg-white/80 border border-emerald-100 rounded-2xl p-4 shadow-sm">
+                    <div class="text-2xl mb-1.5">🌐</div>
+                    <h3 class="font-bold text-emeraldDeep text-sm">Babak 4</h3>
+                    <p class="text-xs text-gray-500">Publik & Dunia Digital</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LAYAR PILIH BABAK -->
+        <section id="screen-chapters" class="hidden fade-in space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep">Pilih Babak Petualangan</h2>
+                    <p class="text-sm text-gray-600">Pilih salah satu tema untuk berlatih adab tertentu.</p>
+                </div>
+                <button onclick="goHome()" class="text-sm font-semibold text-emeraldDeep hover:text-goldAccent transition-colors px-3 py-1.5 rounded-lg hover:bg-white">
+                    ← Kembali
+                </button>
+            </div>
+
+            <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. LAYAR GAMEPLAY (SKENARIO INTERAKTIF) -->
+        <section id="screen-game" class="hidden fade-in space-y-5">
+            <!-- Bar Status Atas (Skor, Streak, Progres) -->
+            <div class="islamic-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="game-chapter-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep text-xs font-bold">
+                        Babak 1
+                    </span>
+                    <span id="game-progress-text" class="text-xs sm:text-sm font-semibold text-gray-600">
+                        Skenario 1 / 12
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="flex items-center gap-1.5 text-sm font-bold text-amber-600" title="Jawaban Benar Beruntun">
+                        <span>🔥</span>
+                        <span id="game-streak">0</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-sm font-bold text-emeraldDeep bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                        <span>✨</span>
+                        <span id="game-score">0</span> <span class="text-xs font-medium text-emerald-700">poin</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-200/80 rounded-full h-2 overflow-hidden">
+                    <div id="game-progress-bar" class="bg-gradient-to-r from-emeraldRich to-goldSoft h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Skenario Utama -->
+            <div class="islamic-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <!-- Header Skenario (Ikon & Judul) -->
+                <div class="flex items-start gap-4">
+                    <div id="scenario-icon" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50 border border-amber-200/70 flex items-center justify-center text-3xl sm:text-4xl shadow-sm">
+                        🏡
+                    </div>
+                    <div class="space-y-1">
+                        <p id="scenario-subtitle" class="text-xs font-bold uppercase tracking-wider text-goldAccent">Di Rumah & Bersama Orang Tua</p>
+                        <h3 id="scenario-title" class="text-xl sm:text-2xl font-extrabold text-emeraldDeep leading-snug">Judul Skenario</h3>
+                    </div>
+                </div>
+
+                <!-- Narasi Cerita -->
+                <div class="bg-creamBg border border-emerald-100 rounded-2xl p-4 sm:p-5">
+                    <p id="scenario-story" class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                        Narasi skenario akan muncul di sini...
+                    </p>
+                </div>
+
+                <!-- Daftar Pilihan Tindakan -->
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Apa yang sebaiknya kamu lakukan?</p>
+                    <div id="choices-container" class="space-y-3">
+                        <!-- Tombol pilihan diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Kotak Feedback Instan (Muncul setelah menjawab) -->
+                <div id="feedback-box" class="hidden pop-in rounded-2xl p-5 space-y-3 border-2">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="feedback-emoji" class="text-2xl">✅</span>
+                            <h4 id="feedback-status" class="font-extrabold text-base sm:text-lg">MasyaAllah, Tepat Sekali!</h4>
+                        </div>
+                        <span id="feedback-points" class="px-3 py-1 rounded-full text-xs font-bold">+100 Poin</span>
+                    </div>
+
+                    <p id="feedback-explanation" class="text-sm text-gray-700 leading-relaxed"></p>
+
+                    <div class="bg-white/80 rounded-xl p-3.5 border border-black/5">
+                        <p class="text-xs font-bold text-emeraldDeep uppercase tracking-wider mb-1">Dalil & Hikmah</p>
+                        <p id="feedback-dalil" class="text-xs sm:text-sm italic text-gray-600 leading-relaxed"></p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="nextScenario()" id="next-btn" class="btn-emerald text-white font-bold px-6 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <span>Lanjut Skenario Berikutnya</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LAYAR HASIL AKHIR (SUMMARY / RESULT) -->
+        <section id="screen-result" class="hidden fade-in space-y-6 py-4">
+            <div class="islamic-card rounded-3xl p-6 sm:p-10 text-center space-y-6 relative overflow-hidden">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-100 to-emerald-100 border-2 border-amber-300 flex items-center justify-center text-4xl shadow-md pop-in">
+                    🏆
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-goldAccent">Alhamdulillah, Selesai!</p>
+                    <h2 id="result-title" class="text-3xl sm:text-4xl font-extrabold text-emeraldDeep">Muslim Berakhlak Mulia</h2>
+                    <p id="result-message" class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto"></p>
+                </div>
+
+                <!-- Statistik Hasil -->
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-semibold text-emerald-700 uppercase">Total Poin</p>
+                        <p id="result-score" class="text-2xl font-extrabold text-emeraldDeep">0</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-semibold text-amber-800 uppercase">Tepat</p>
+                        <p id="result-correct" class="text-2xl font-extrabold text-goldAccent">0/0</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-semibold text-blue-800 uppercase">Streak Terbaik</p>
+                        <p id="result-streak" class="text-2xl font-extrabold text-blue-700">0</p>
+                    </div>
+                </div>
+
+                <!-- Lencana Pencapaian -->
+                <div class="bg-creamBg border border-amber-200/70 rounded-2xl p-4 max-w-md mx-auto">
+                    <p class="text-xs font-bold text-gray-500 uppercase mb-2">Lencana Pencapaian</p>
+                    <div id="result-badges" class="flex flex-wrap justify-center gap-2">
+                        <!-- Lencana diisi JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Hasil -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button onclick="replayCurrentMode()" class="btn-emerald w-full sm:w-auto text-white font-bold px-8 py-3 rounded-2xl text-sm">
+                        🔄 Main Lagi
+                    </button>
+                    <button onclick="shareResult()" class="btn-gold w-full sm:w-auto text-white font-bold px-7 py-3 rounded-2xl text-sm">
+                        📋 Bagikan Hasil
+                    </button>
+                    <button onclick="goHome()" class="w-full sm:w-auto bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold px-6 py-3 rounded-2xl text-sm transition-colors">
+                        Beranda
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="w-full text-center py-4 text-xs text-gray-500">
+        <p>Jejak Adab: Muslim Sejati • Belajar Akhlak Mulia dengan Menyenangkan</p>
+    </footer>
+
+    <!-- MODAL BUKU ADAB (Ensiklopedia Ringkas) -->
+    <div id="modal-adab" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-emerald-950/60 backdrop-blur-sm">
+        <div class="bg-creamCard w-full max-w-2xl max-h-[85vh] rounded-3xl shadow-2xl border border-amber-200 flex flex-col overflow-hidden pop-in">
+            <div class="p-5 sm:p-6 bg-emeraldDeep text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">📖</span>
+                    <div>
+                        <h3 class="font-bold text-lg">Buku Adab Harian</h3>
+                        <p class="text-xs text-emerald-100">Ringkasan adab, doa singkat & hikmah sehari-hari</p>
+                    </div>
+                </div>
+                <button onclick="closeAdabBook()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1" id="adab-book-content">
+                <!-- Diisi otomatis dari JavaScript -->
+            </div>
+
+            <div class="p-4 border-t border-amber-100 bg-creamBg text-right">
+                <button onclick="closeAdabBook()" class="btn-emerald text-white font-bold px-5 py-2 rounded-xl text-sm">
+                    Tutup Buku
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="bg-emeraldDeep text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-semibold flex items-center gap-2 border border-amber-400/50">
+            <span id="toast-icon">✅</span>
+            <span id="toast-text">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT GAME -->
+    <script>
+        /* =========================================================
+           1. DATA BABAK & 12 SKENARIO ADAB ISLAMI
+           ========================================================= */
+        const CHAPTERS = [
+            {
+                id: 1,
+                icon: '🏡',
+                title: 'Babak 1: Di Rumah & Bersama Orang Tua',
+                desc: 'Berbicara lembut, adab makan minum, dan berbakti di rumah.'
+            },
+            {
+                id: 2,
+                icon: '🕌',
+                title: 'Babak 2: Di Masjid & Saat Beribadah',
+                desc: 'Adab memasuki masjid, menjaga ketenangan, dan merapikan shaf.'
+            },
+            {
+                id: 3,
+                icon: '🎒',
+                title: 'Babak 3: Di Sekolah & Pergaulan',
+                desc: 'Kejujuran saat ujian, menghormati guru, dan menjaga lisan.'
+            },
+            {
+                id: 4,
+                icon: '🌐',
+                title: 'Babak 4: Di Ruang Publik & Dunia Digital',
+                desc: 'Menyingkirkan gangguan di jalan, adab bertamu, dan tabayyun.'
+            }
+        ];
+
+        const SCENARIOS = [
+            // BABAK 1: DI RUMAH
+            {
+                id: 1, chapter: 1, icon: '🗣️',
+                subtitle: 'Di Rumah & Bersama Orang Tua',
+                title: 'Panggilan Ibu Saat Bermain',
+                story: 'Kamu sedang asyik menyelesaikan level seru di ponselmu. Tiba-tiba Ibu memanggil dari dapur meminta tolong diambilkan segelas air dan bumbu masak.',
+                choices: [
+                    { text: 'Menyelesaikan game dulu sambil menjawab "Iya bentar lagi!" dengan nada kesal.', score: 0, status: 'kurang', feedback: 'Menunda panggilan orang tua apalagi dengan nada kesal termasuk perilaku yang menyakiti hati mereka.' },
+                    { text: 'Segera meletakkan ponsel, menjawab dengan lembut "Baik, Bu", lalu langsung membantu.', score: 100, status: 'sempurna', feedback: 'MasyaAllah! Memenuhi panggilan orang tua dengan segera dan ucapan yang lembut adalah bentuk birrul walidain (berbakti).' },
+                    { text: 'Datang membantu Ibu, tetapi dengan wajah cemberut dan terburu-buru.', score: 50, status: 'cukup', feedback: 'Kamu sudah berniat baik dengan membantu, namun sempurnakanlah dengan wajah ramah dan hati yang ikhlas.' }
+                ],
+                dalil: 'QS. Al-Isra ayat 23 mengajarkan agar kita tidak mengucapkan kata "ah" kepada orang tua dan senantiasa berkata kepada mereka dengan perkataan yang mulia.'
+            },
+            {
+                id: 2, chapter: 1, icon: '🍽️',
+                subtitle: 'Di Rumah & Bersama Orang Tua',
+                title: 'Adab Makan & Minum',
+                story: 'Saat makan malam bersama keluarga, makanan favoritmu sudah terhidang di meja. Kamu merasa sangat lapar setelah beraktivitas seharian.',
+                choices: [
+                    { text: 'Duduk dengan tenang, membaca Bismillah, lalu makan dengan tangan kanan mengambil yang terdekat.', score: 100, status: 'sempurna', feedback: 'Luar biasa! Mengikuti adab makan akan mendatangkan keberkahan dalam makanan yang kita santap.' },
+                    { text: 'Langsung menyantap makanan sambil berdiri karena sudah terlalu lapar.', score: 0, status: 'kurang', feedback: 'Sebaiknya biasakan duduk dengan tenang dan mengawali dengan doa agar makanan menjadi berkah.' },
+                    { text: 'Membaca doa lalu makan dengan tangan kiri karena sedang memegang sendok di tangan kanan.', score: 50, status: 'cukup', feedback: 'Bagus sudah berdoa, namun dalam adab Islam dianjurkan makan dan minum menggunakan tangan kanan.' }
+                ],
+                dalil: 'Rasulullah SAW menasihati seorang anak: "Sebutlah nama Allah, makanlah dengan tangan kananmu, dan makanlah makanan yang ada di dekatmu."'
+            },
+            {
+                id: 3, chapter: 1, icon: '🛏️',
+                subtitle: 'Di Rumah & Bersama Orang Tua',
+                title: 'Membantu Merapikan Rumah',
+                story: 'Pagi hari di akhir pekan, kamar tidurmu masih berantakan dan di ruang tengah terlihat piring bekas sarapan yang belum diletakkan di dapur.',
+                choices: [
+                    { text: 'Segera merapikan tempat tidur sendiri dan berinisiatif membantu membawa piring ke dapur.', score: 100, status: 'sempurna', feedback: 'Hebat! Menjaga kerapian dan meringankan beban keluarga di rumah adalah cerminan iman dan tanggung jawab.' },
+                    { text: 'Merapikan tempat tidur hanya ketika disuruh oleh orang tua saja.', score: 50, status: 'cukup', feedback: 'Patuh pada orang tua itu baik, namun memiliki inisiatif sendiri jauh lebih utama dan membanggakan.' },
+                    { text: 'Membiarkannya karena menganggap merapikan rumah adalah tugas Ibu.', score: 0, status: 'kurang', feedback: 'Setiap anggota keluarga sebaiknya saling membantu dan tidak membebankan semua pekerjaan rumah kepada satu orang.' }
+                ],
+                dalil: 'Dalam tradisi Islam, kebersihan adalah sebagian dari iman dan Rasulullah SAW pun biasa membantu pekerjaan keluarganya di rumah.'
+            },
+
+            // BABAK 2: DI MASJID
+            {
+                id: 4, chapter: 2, icon: '🦶',
+                subtitle: 'Di Masjid & Saat Beribadah',
+                title: 'Langkah Pertama Memasuki Masjid',
+                story: 'Adzan Zuhur telah berkumandang. Kamu sudah berwudhu dan tiba di depan pintu masuk masjid untuk melaksanakan salat berjamaah.',
+                choices: [
+                    { text: 'Melangkah dengan kaki kanan sambil membaca doa masuk masjid dengan khusyuk.', score: 100, status: 'sempurna', feedback: 'Tepat sekali! Mendahulukan kaki kanan dan berdoa saat masuk masjid memohon dibukakan pintu rahmat Allah.' },
+                    { text: 'Masuk sambil berlari kecil karena takut ketinggalan rakaat pertama.', score: 0, status: 'kurang', feedback: 'Kita tetap dianjurkan berjalan dengan tenang dan khusyuk saat menuju salat berjamaah.' },
+                    { text: 'Masuk dengan tenang, namun lupa membaca doa masuk masjid.', score: 50, status: 'cukup', feedback: 'Ketenanganmu sudah bagus, yuk biasakan juga melafalkan doa singkat saat masuk dan keluar masjid.' }
+                ],
+                dalil: 'Doa masuk masjid: "Allahummaftahli abwaba rahmatik" (Ya Allah, bukakanlah bagiku pintu-pintu rahmat-Mu).'
+            },
+            {
+                id: 5, chapter: 2, icon: '🤫',
+                subtitle: 'Di Masjid & Saat Beribadah',
+                title: 'Menjaga Ketenangan di Masjid',
+                story: 'Kamu sedang menunggu iqamah di dalam masjid. Tiba-tiba temanmu datang, duduk di sampingmu, lalu mengajak bercanda dengan suara cukup keras.',
+                choices: [
+                    { text: 'Ikut tertawa dan mengobrol seru karena belum mulai salat.', score: 0, status: 'kurang', feedback: 'Mengobrol keras di masjid dapat mengganggu kekhusyukan jamaah lain yang sedang berzikir atau salat sunnah.' },
+                    { text: 'Menyapa dengan senyum dan berbisik lembut mengajak berzikir atau membaca Al-Qur\'an dulu.', score: 100, status: 'sempurna', feedback: 'MasyaAllah, sikap yang bijak! Menjaga ketenangan masjid sekaligus mengingatkan teman dengan cara yang lembut.' },
+                    { text: 'Memarahinya dengan suara keras agar ia segera diam.', score: 50, status: 'cukup', feedback: 'Niatmu menjaga ketenangan sudah benar, tetapi menegur dengan suara keras justru ikut membuat suasana gaduh.' }
+                ],
+                dalil: 'Masjid adalah rumah Allah; memuliakannya berarti menjaga ketenangan agar semua jamaah bisa beribadah dengan khusyuk.'
+            },
+            {
+                id: 6, chapter: 2, icon: '👟',
+                subtitle: 'Di Masjid & Saat Beribadah',
+                title: 'Sandal & Merapikan Shaf',
+                story: 'Saat tiba di masjid, rak sandal terlihat penuh dan beberapa sandal berserakan. Di dalam, barisan salat (shaf) di depanmu masih ada celah kosong.',
+                choices: [
+                    { text: 'Meletakkan sandal dengan rapi di tempatnya dan segera mengisi celah shaf yang kosong.', score: 100, status: 'sempurna', feedback: 'Sempurna! Kerapian di luar dan di dalam masjid menunjukkan kedisiplinan serta keindahan akhlak seorang Muslim.' },
+                    { text: 'Merapikan sandal saja, tapi memilih salat di pojok belakang sendirian.', score: 50, status: 'cukup', feedback: 'Sandal sudah rapi, namun dalam salat berjamaah kita dianjurkan meluruskan dan merapatkan shaf yang masih kosong.' },
+                    { text: 'Melepas sandal sembarangan di depan tangga agar cepat masuk.', score: 0, status: 'kurang', feedback: 'Sandal yang berserakan dapat menghalangi dan membahayakan jamaah lain yang hendak melintas.' }
+                ],
+                dalil: 'Meluruskan dan merapatkan shaf merupakan bagian dari kesempurnaan salat berjamaah.'
+            },
+
+            // BABAK 3: DI SEKOLAH
+            {
+                id: 7, chapter: 3, icon: '📝',
+                subtitle: 'Di Sekolah & Pergaulan',
+                title: 'Ujian Kejujuran di Kelas',
+                story: 'Saat ulangan berlangsung, kamu menemukan satu soal yang sangat sulit. Kebetulan teman sebangkumu menawari untuk melihat jawabannya secara diam-diam.',
+                choices: [
+                    { text: 'Melihat sedikit saja agar nilai ulangan tidak jelek.', score: 0, status: 'kurang', feedback: 'Menyontek adalah bentuk ketidakjujuran. Nilai tinggi dari kecurangan tidak membawa keberkahan.' },
+                    { text: 'Menolak dengan sopan dan tetap berusaha menjawab sebaik mungkin sesuai kemampuan sendiri.', score: 100, status: 'sempurna', feedback: 'Luar biasa! Kejujuran adalah harga diri seorang Muslim. Allah Maha Melihat apa yang kita kerjakan meski guru tidak melihat.' },
+                    { text: 'Diam saja karena ragu, tidak melihat jawaban teman namun tidak menjawab dengan yakin.', score: 50, status: 'cukup', feedback: 'Menahan diri dari menyontek sudah baik, lebih mantap lagi jika berani menolak dengan sopan dan percaya diri.' }
+                ],
+                dalil: 'Kejujuran membawa kepada kebaikan, dan kebaikan membawa kepada surga. Rasulullah SAW juga menegaskan bahwa siapa yang menipu bukan bagian dari golongannya.'
+            },
+            {
+                id: 8, chapter: 3, icon: '👨‍🏫',
+                subtitle: 'Di Sekolah & Pergaulan',
+                title: 'Menghormati Guru',
+                story: 'Di koridor sekolah, kamu berpapasan dengan gurumu yang sedang membawa tumpukan buku yang cukup banyak dan tampak sedikit kerepotan.',
+                choices: [
+                    { text: 'Mengucapkan salam dengan sopan, tersenyum, dan menawarkan bantuan membawakan sebagian buku.', score: 100, status: 'sempurna', feedback: 'Akhlak yang sangat mulia! Menghormati guru adalah salah satu kunci keberkahan ilmu yang kita pelajari.' },
+                    { text: 'Hanya menunduk dan lewat tanpa menyapa karena malu.', score: 0, status: 'kurang', feedback: 'Jangan ragu untuk menyapa guru dengan salam dan menawarkan bantuan saat melihat beliau membutuhkan.' },
+                    { text: 'Mengucapkan salam sambil tetap berjalan cepat ke kantin.', score: 50, status: 'cukup', feedback: 'Mengucapkan salam sudah bagus, namun akan jauh lebih utama jika berhenti sejenak dan menawarkan pertolongan.' }
+                ],
+                dalil: 'Seorang penuntut ilmu dianjurkan memuliakan guru agar ilmu yang didapat bermanfaat dan penuh keberkahan.'
+            },
+            {
+                id: 9, chapter: 3, icon: '🤝',
+                subtitle: 'Di Sekolah & Pergaulan',
+                title: 'Memaafkan & Menjaga Lisan',
+                story: 'Seorang teman tidak sengaja menyenggol botol minummu hingga tumpah mengenai buku catatanmu. Ia tampak sangat panik dan langsung meminta maaf.',
+                choices: [
+                    { text: 'Memarahinya di depan teman-teman lain agar ia jera.', score: 0, status: 'kurang', feedback: 'Memarahi dan mempermalukan teman karena ketidaksengajaan hanya akan menimbulkan permusuhan.' },
+                    { text: 'Menarik napas, memaafkannya dengan tulus, dan mengajaknya membersihkan bersama.', score: 100, status: 'sempurna', feedback: 'MasyaAllah! Mampu menahan amarah dan memaafkan kesalahan orang lain adalah ciri orang yang bertakwa.' },
+                    { text: 'Mengatakan "iya tidak apa-apa" tapi setelah itu menggerutu di belakangnya.', score: 50, status: 'cukup', feedback: 'Ucapanmu sudah menahan diri, yuk latih hati agar ikhlas dan menghindari menggunjing (ghibah) di belakang.' }
+                ],
+                dalil: 'QS. Ali Imran ayat 134 memuji orang-orang yang mampu menahan amarahnya dan memaafkan kesalahan orang lain.'
+            },
+
+            // BABAK 4: PUBLIK & DIGITAL
+            {
+                id: 10, chapter: 4, icon: '🛣️',
+                subtitle: 'Di Ruang Publik & Dunia Digital',
+                title: 'Menyingkirkan Gangguan di Jalan',
+                story: 'Saat berjalan pulang, kamu melihat sebuah ranting berduri dan botol plastik tergeletak tepat di tengah trotoar yang sering dilewati pejalan kaki.',
+                choices: [
+                    { text: 'Membiarkannya saja karena merasa bukan kamu yang membuangnya.', score: 0, status: 'kurang', feedback: 'Sikap acuh tak acuh membuat potensi bahaya tetap ada bagi orang lain yang melintas.' },
+                    { text: 'Menyingkirkan ranting dan membuang botol plastik tersebut ke tempat sampah terdekat.', score: 100, status: 'sempurna', feedback: 'Hebat! Menyingkirkan gangguan dari jalan adalah salah satu cabang iman dan bernilai sedekah.' },
+                    { text: 'Menendang botol ke pinggir jalan agar tidak menghalangi langkahmu saja.', score: 50, status: 'cukup', feedback: 'Usahamu mengurangi hambatan sudah ada, namun lebih baik lagi bila dibuang langsung ke tempat sampah.' }
+                ],
+                dalil: 'Menyingkirkan gangguan dari jalan termasuk bagian dari cabang iman dan mendatangkan pahala kebaikan.'
+            },
+            {
+                id: 11, chapter: 4, icon: '🚪',
+                subtitle: 'Di Ruang Publik & Dunia Digital',
+                title: 'Adab Bertamu ke Rumah Kerabat',
+                story: 'Kamu berkunjung ke rumah temanmu untuk mengerjakan tugas bersama. Setelah mengetuk pintu dan mengucap salam tiga kali, belum ada jawaban dari dalam.',
+                choices: [
+                    { text: 'Tetap berdiri menggedor pintu keras-keras sambil mengintip lewat jendela.', score: 0, status: 'kurang', feedback: 'Menggedor pintu dan mengintip rumah orang lain melanggar privasi dan adab bertamu dalam Islam.' },
+                    { text: 'Berhenti mengetuk, menghormati privasi tuan rumah, dan kembali lagi nanti atau mengirim pesan.', score: 100, status: 'sempurna', feedback: 'Sangat beradab! Jika tuan rumah belum menjawab setelah tiga kali salam, pulang dengan tenang adalah sunnah.' },
+                    { text: 'Menunggu di teras sambil duduk agak lama berharap pemilik rumah segera keluar.', score: 50, status: 'cukup', feedback: 'Sabar itu baik, namun lebih nyaman jika memberi kabar lewat pesan atau datang di lain waktu.' }
+                ],
+                dalil: 'QS. An-Nur ayat 27-28 mengajarkan agar meminta izin dan memberi salam sebelum memasuki rumah orang lain, serta kembali jika tidak diizinkan.'
+            },
+            {
+                id: 12, chapter: 4, icon: '📱',
+                subtitle: 'Di Ruang Publik & Dunia Digital',
+                title: 'Saring Sebelum Sharing (Tabayyun)',
+                story: 'Di grup WhatsApp keluarga, beredar pesan berantai tentang berita menghebohkan yang belum jelas sumbernya, lengkap dengan tulisan "SEBARKAN SEKARANG!".',
+                choices: [
+                    { text: 'Langsung meneruskannya ke grup lain supaya terlihat paling update.', score: 0, status: 'kurang', feedback: 'Menyebarkan berita tanpa memastikan kebenarannya berisiko menebar hoaks dan fitnah.' },
+                    { text: 'Memeriksa kebenarannya terlebih dahulu (tabayyun); jika tidak jelas sumbernya, tidak ikut menyebarkan.', score: 100, status: 'sempurna', feedback: 'Cerdas dan beradab! Prinsip tabayyun menjaga kita dan masyarakat dari bahaya informasi palsu di era digital.' },
+                    { text: 'Membaca saja dan tidak menyebarkan, tapi tidak peduli jika ada anggota grup yang salah paham.', score: 50, status: 'cukup', feedback: 'Tidak ikut menyebarkan adalah langkah awal yang bagus; akan lebih baik jika sesekali mengingatkan dengan santun.' }
+                ],
+                dalil: 'QS. Al-Hujurat ayat 6 memerintahkan orang beriman untuk memeriksa dengan teliti (tabayyun) setiap kabar agar tidak menimpakan musibah karena ketidaktahuan.'
+            }
+        ];
+
+        // Data untuk modal Buku Adab
+        const ADAB_BOOK_ITEMS = [
+            { cat: 'Di Rumah', icon: '🏡', title: 'Birrul Walidain (Berbakti kepada Orang Tua)', text: 'Berbicara dengan lemah lembut, segera memenuhi panggilan orang tua, dan senantiasa mendoakan kebaikan untuk mereka.' },
+            { cat: 'Makan & Minum', icon: '🍽️', title: 'Sunnah Makan', text: 'Awali dengan membaca "Bismillah", makan menggunakan tangan kanan, duduk dengan tenang, dan akhiri dengan "Alhamdulillah".' },
+            { cat: 'Di Masjid', icon: '🕌', title: 'Memuliakan Rumah Allah', text: 'Masuk dengan kaki kanan & berdoa, merapikan sandal, menjaga ketenangan di dalam masjid, serta meluruskan shaf salat.' },
+            { cat: 'Menuntut Ilmu', icon: '🎒', title: 'Jujur & Hormat pada Guru', text: 'Utamakan kejujuran dalam ujian karena Allah Maha Melihat. Sapa guru dengan salam dan tawarkan bantuan saat diperlukan.' },
+            { cat: 'Pergaulan', icon: '🤝', title: 'Menahan Amarah & Memaafkan', text: 'Jaga lisan dari mencela atau menggunjing (ghibah). Memaafkan kesalahan teman menenangkan hati dan mempererat persaudaraan.' },
+            { cat: 'Ruang Publik', icon: '🛣️', title: 'Peduli Lingkungan Sekitar', text: 'Menyingkirkan duri, sampah, atau gangguan di jalan adalah cabang keimanan dan berpahala sedekah.' },
+            { cat: 'Dunia Digital', icon: '📱', title: 'Prinsip Tabayyun', text: 'Saring sebelum sharing. Pastikan kebenaran dan sumber suatu berita sebelum meneruskannya kepada orang lain.' }
+        ];
+
+        /* =========================================================
+           2. STATE APLIKASI & PENYIMPANAN LOKAL
+           ========================================================= */
+        let state = {
+            activeScenarios: [],
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            bestStreak: 0,
+            correctCount: 0,
+            answered: false,
+            lastMode: 'full', // 'full' atau ID babak (1-4)
+            soundEnabled: true,
+            highScore: parseInt(localStorage.getItem('jejakAdab_highScore') || '0', 10)
+        };
+
+        /* =========================================================
+           3. EFEK SUARA SEDERHANA (Web Audio API - Tanpa File Eksternal)
+           ========================================================= */
+        let audioCtx = null;
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'perfect') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'medium') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(493.88, now + 0.12);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.linearRampToValueAtTime(220, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                // Abaikan jika browser membatasi audio
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            showToast(state.soundEnabled ? 'Suara diaktifkan' : 'Suara dinonaktifkan', state.soundEnabled ? '🔊' : '🔇');
+        }
+
+        /* =========================================================
+           4. HELPER PANGKAT / GELAR & NAVIGASI LAYAR
+           ========================================================= */
+        function getRankTitle(score) {
+            if (score >= 900) return 'Muslim Berakhlak Mulia';
+            if (score >= 600) return 'Teladan Kebaikan';
+            if (score >= 300) return 'Pelajar Beradab';
+            return 'Penuntut Ilmu';
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('top-score-val').textContent = state.highScore;
+            document.getElementById('home-rank-name').textContent = getRankTitle(state.highScore);
+        }
+
+        function showScreen(screenId) {
+            ['screen-home', 'screen-chapters', 'screen-game', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            const el = document.getElementById(screenId);
+            el.classList.remove('hidden');
+            // Reset animasi
+            el.classList.remove('fade-in');
+            void el.offsetWidth;
+            el.classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            playTone('click');
+            updateHeaderStats();
+            showScreen('screen-home');
+        }
+
+        function showChapters() {
+            playTone('click');
+            const grid = document.getElementById('chapters-grid');
+            grid.innerHTML = CHAPTERS.map(ch => `
+                <button onclick="startChapter(${ch.id})" class="islamic-card text-left rounded-2xl p-5 hover:border-goldAccent transition-all hover:-translate-y-1 flex items-start gap-4 group">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                        ${ch.icon}
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-emeraldDeep text-base group-hover:text-goldAccent transition-colors">${ch.title}</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">${ch.desc}</p>
+                        <p class="text-[11px] font-bold text-emeraldRich pt-1">3 Skenario Interaktif →</p>
+                    </div>
+                </button>
+            `).join('');
+            showScreen('screen-chapters');
+        }
+
+        /* =========================================================
+           5. LOGIKA GAMEPLAY
+           ========================================================= */
+        function startFullGame() {
+            playTone('click');
+            state.lastMode = 'full';
+            state.activeScenarios = [...SCENARIOS];
+            initSession();
+        }
+
+        function startChapter(chapterId) {
+            playTone('click');
+            state.lastMode = chapterId;
+            state.activeScenarios = SCENARIOS.filter(s => s.chapter === chapterId);
+            initSession();
+        }
+
+        function replayCurrentMode() {
+            if (state.lastMode === 'full') {
+                startFullGame();
+            } else {
+                startChapter(state.lastMode);
+            }
+        }
+
+        function initSession() {
+            state.currentIndex = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.bestStreak = 0;
+            state.correctCount = 0;
+            state.answered = false;
+            showScreen('screen-game');
+            renderScenario();
+        }
+
+        function renderScenario() {
+            const sc = state.activeScenarios[state.currentIndex];
+            state.answered = false;
+
+            document.getElementById('game-chapter-badge').textContent = `Babak ${sc.chapter}`;
+            document.getElementById('game-progress-text').textContent = `Skenario ${state.currentIndex + 1} / ${state.activeScenarios.length}`;
+            document.getElementById('game-score').textContent = state.score;
+            document.getElementById('game-streak').textContent = state.streak;
+
+            const pct = ((state.currentIndex) / state.activeScenarios.length) * 100;
+            document.getElementById('game-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+            document.getElementById('scenario-icon').textContent = sc.icon;
+            document.getElementById('scenario-subtitle').textContent = sc.subtitle;
+            document.getElementById('scenario-title').textContent = sc.title;
+            document.getElementById('scenario-story').textContent = sc.story;
+
+            // Sembunyikan feedback box
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // Render pilihan jawaban
+            const container = document.getElementById('choices-container');
+            const labels = ['A', 'B', 'C'];
+            container.innerHTML = sc.choices.map((choice, idx) => `
+                <button onclick="selectChoice(${idx})" id="choice-btn-${idx}" class="choice-btn w-full text-left bg-white border-2 border-gray-200 rounded-2xl p-4 flex items-start gap-3.5 focus:outline-none">
+                    <span class="w-7 h-7 shrink-0 rounded-lg bg-emerald-50 text-emeraldDeep font-bold text-xs flex items-center justify-center border border-emerald-200 mt-0.5">
+                        ${labels[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-gray-800 font-medium leading-snug">${choice.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectChoice(idx) {
+            if (state.answered) return;
+            state.answered = true;
+
+            const sc = state.activeScenarios[state.currentIndex];
+            const choice = sc.choices[idx];
+
+            // Hitung skor & streak
+            state.score += choice.score;
+            if (choice.status === 'sempurna') {
+                state.correctCount++;
+                state.streak++;
+                if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+                playTone('perfect');
+            } else if (choice.status === 'cukup') {
+                state.streak = 0;
+                playTone('medium');
+            } else {
+                state.streak = 0;
+                playTone('wrong');
+            }
+
+            // Perbarui UI Skor
+            document.getElementById('game-score').textContent = state.score;
+            document.getElementById('game-streak').textContent = state.streak;
+
+            // Highlight pilihan
+            sc.choices.forEach((c, i) => {
+                const btn = document.getElementById(`choice-btn-${i}`);
+                btn.disabled = true;
+                if (i === idx) {
+                    if (c.status === 'sempurna') {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    } else if (c.status === 'cukup') {
+                        btn.classList.add('border-amber-500', 'bg-amber-50');
+                    } else {
+                        btn.classList.add('border-rose-400', 'bg-rose-50');
+                    }
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Tampilkan feedback box
+            const fbBox = document.getElementById('feedback-box');
+            const fbEmoji = document.getElementById('feedback-emoji');
+            const fbStatus = document.getElementById('feedback-status');
+            const fbPoints = document.getElementById('feedback-points');
+
+            fbBox.className = 'pop-in rounded-2xl p-5 space-y-3 border-2';
+            if (choice.status === 'sempurna') {
+                fbBox.classList.add('bg-emerald-50/90', 'border-emerald-300');
+                fbEmoji.textContent = '🌟';
+                fbStatus.textContent = 'MasyaAllah, Pilihan Terbaik!';
+                fbStatus.className = 'font-extrabold text-base sm:text-lg text-emeraldDeep';
+                fbPoints.textContent = `+${choice.score} Poin`;
+                fbPoints.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emeraldDeep text-white';
+            } else if (choice.status === 'cukup') {
+                fbBox.classList.add('bg-amber-50/90', 'border-amber-300');
+                fbEmoji.textContent = '💡';
+                fbStatus.textContent = 'Baik, Namun Bisa Lebih Utama';
+                fbStatus.className = 'font-extrabold text-base sm:text-lg text-amber-800';
+                fbPoints.textContent = `+${choice.score} Poin`;
+                fbPoints.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white';
+            } else {
+                fbBox.classList.add('bg-rose-50/90', 'border-rose-300');
+                fbEmoji.textContent = '🤲';
+                fbStatus.textContent = 'Yuk, Perbaiki Adab Kita';
+                fbStatus.className = 'font-extrabold text-base sm:text-lg text-rose-800';
+                fbPoints.textContent = '+0 Poin';
+                fbPoints.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500 text-white';
+            }
+
+            document.getElementById('feedback-explanation').textContent = choice.feedback;
+            document.getElementById('feedback-dalil').textContent = sc.dalil;
+
+            const isLast = state.currentIndex === state.activeScenarios.length - 1;
+            document.getElementById('next-btn').innerHTML = isLast
+                ? '<span>Lihat Hasil Akhir</span> <span>🏆</span>'
+                : '<span>Skenario Berikutnya</span> <span>→</span>';
+
+            fbBox.classList.remove('hidden');
+            // Progress bar maju
+            const pct = ((state.currentIndex + 1) / state.activeScenarios.length) * 100;
+            document.getElementById('game-progress-bar').style.width = `${pct}%`;
+        }
+
+        function nextScenario() {
+            playTone('click');
+            if (state.currentIndex < state.activeScenarios.length - 1) {
+                state.currentIndex++;
+                renderScenario();
+            } else {
+                showResults();
+            }
+        }
+
+        /* =========================================================
+           6. LAYAR HASIL AKHIR & BAGIKAN
+           ========================================================= */
+        function showResults() {
+            if (state.score > state.highScore) {
+                state.highScore = state.score;
+                localStorage.setItem('jejakAdab_highScore', state.highScore.toString());
+            }
+
+            const total = state.activeScenarios.length;
+            const maxPossible = total * 100;
+            const ratio = state.score / maxPossible;
+
+            let title = 'Penuntut Ilmu';
+            let message = 'Langkah awal yang baik! Teruslah belajar dan membiasakan adab mulia dalam keseharian.';
+            if (ratio >= 0.85) {
+                title = 'Muslim Berakhlak Mulia';
+                message = 'MasyaAllah luar biasa! Pemahaman dan pilihan adabmu sangat terpuji. Semoga menjadi teladan di mana pun berada.';
+            } else if (ratio >= 0.6) {
+                title = 'Teladan Kebaikan';
+                message = 'Alhamdulillah, hasil yang sangat baik! Sedikit lagi menyempurnakan beberapa situasi agar akhlak semakin berkilau.';
+            } else if (ratio >= 0.35) {
+                title = 'Pelajar Beradab';
+                message = 'Semangat terus dalam kebaikan! Kamu bisa membuka Buku Adab untuk mengulas hikmah dan mencoba lagi.';
+            }
+
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('result-score').textContent = state.score;
+            document.getElementById('result-correct').textContent = `${state.correctCount}/${total}`;
+            document.getElementById('result-streak').textContent = state.bestStreak;
+
+            // Lencana Pencapaian
+            const badges = [];
+            if (ratio === 1) badges.push('🌟 Adab Sempurna');
+            if (state.bestStreak >= 3) badges.push('🔥 Konsisten Beradab');
+            if (state.lastMode === 'full') badges.push('🕌 Penjelajah 4 Babak');
+            if (badges.length === 0) badges.push('🌱 Pejuang Kebaikan');
+
+            document.getElementById('result-badges').innerHTML = badges.map(b => `
+                <span class="px-3 py-1.5 rounded-full bg-white border border-amber-300 text-xs font-bold text-emeraldDeep shadow-sm">${b}</span>
+            `).join('');
+
+            updateHeaderStats();
+            playTone('perfect');
+            showScreen('screen-result');
+        }
+
+        function shareResult() {
+            const title = document.getElementById('result-title').textContent;
+            const total = state.activeScenarios.length;
+            const text = `Saya baru saja menyelesaikan game "Jejak Adab: Muslim Sejati"!\n🏆 Gelar: ${title}\n✨ Total Poin: ${state.score}\n✅ Tepat: ${state.correctCount}/${total}\nYuk belajar adab Muslim sehari-hari dengan cara menyenangkan!`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Hasil berhasil disalin ke clipboard!', '📋');
+            } catch (err) {
+                showToast('Gagal menyalin teks', '⚠️');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /* =========================================================
+           7. MODAL BUKU ADAB & TOAST
+           ========================================================= */
+        function openAdabBook() {
+            playTone('click');
+            const container = document.getElementById('adab-book-content');
+            container.innerHTML = ADAB_BOOK_ITEMS.map(item => `
+                <div class="bg-white border border-emerald-100 rounded-2xl p-4 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">
+                        ${item.icon}
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-goldAccent">${item.cat}</span>
+                        <h4 class="font-bold text-emeraldDeep text-sm sm:text-base">${item.title}</h4>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">${item.text}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('modal-adab').classList.remove('hidden');
+        }
+
+        function closeAdabBook() {
+            playTone('click');
+            document.getElementById('modal-adab').classList.add('hidden');
+        }
+
+        // Tutup modal saat klik area gelap di luar
+        document.getElementById('modal-adab').addEventListener('click', function(e) {
+            if (e.target === this) closeAdabBook();
+        });
+
+        let toastTimer;
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        updateHeaderStats();
+    </script>
+</body>
+</html>
